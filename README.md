@@ -229,7 +229,7 @@ classical std would guard-band away most of the acceptance window.
 ## Sample output
 
 The repository includes one committed simulated run — the single directory
-under `results/` (`20260731T124759Z_golden_SIM-GOLDEN`, golden board, seed
+under `results/` (`20260731T125455Z_golden_SIM-GOLDEN`, golden board, seed
 20260731): **1620 judged measurements, 0 failures**. Its `run_info.json`
 records the commit that produced it, so the code and the data can always be
 matched up.
