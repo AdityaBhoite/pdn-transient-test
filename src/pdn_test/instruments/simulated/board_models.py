@@ -1,4 +1,4 @@
-"""Virtual DUT boards: the physics behind the simulated instruments.
+﻿"""Virtual DUT boards: the physics behind the simulated instruments.
 
 Two boards are modelled:
 
@@ -171,7 +171,7 @@ _SN017_RAILS: dict[str, RailModel] = {
     "3V3": RailModel(
         **{
             **_GOLDEN_RAILS["3V3"].__dict__,
-            "input_sag_mv_per_a": 141.0,
+            "input_sag_mv_per_a": 137.0,
             "input_sag_sigma_rel": 0.11,
         }
     ),

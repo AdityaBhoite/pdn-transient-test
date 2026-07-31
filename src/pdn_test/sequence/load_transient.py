@@ -76,9 +76,27 @@ def _type_a_of_mean(values: list[float]) -> float | None:
 
 
 def _type_a_single(values: list[float]) -> float | None:
-    """Single-observation std for judging individual captures."""
-    stats = summarize(values)
-    return None if math.isnan(stats.std) else stats.std
+    """Robust single-observation repeatability for judging individual captures.
+
+    Uses 1.4826 * MAD (the normal-consistent median absolute deviation)
+    rather than the classical standard deviation. The repeats can contain
+    genuine DUT variation — the failure mode this test hunts is
+    *intermittent*, so a bimodal set of captures is expected on a bad
+    board. A classical std would fold that DUT variation into the
+    measurement budget and guard-band away most of the acceptance window;
+    the MAD reflects the repeatability of the majority mode, which is the
+    measurement-noise figure the budget actually needs.
+    """
+    arr = np.asarray(values, dtype=np.float64)
+    arr = arr[~np.isnan(arr)]
+    if len(arr) < 2:
+        return None
+    mad = float(np.median(np.abs(arr - np.median(arr))))
+    robust = 1.4826 * mad
+    if robust > 0.0:
+        return robust
+    stats = summarize(list(arr))
+    return None if math.isnan(stats.std) or stats.std == 0.0 else stats.std
 
 
 def run_full_sequence(runner: TestRunner) -> None:
