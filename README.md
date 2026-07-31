@@ -25,7 +25,7 @@ git clone <this repo>
 cd pdn-transient-test
 python -m venv .venv
 .venv\Scripts\activate          # Windows      (POSIX: source .venv/bin/activate)
-pip install -e .[dev]
+pip install -e ".[dev]"         # quotes matter on zsh, which globs the brackets
 python scripts/run_test.py --simulate --board golden
 ```
 
@@ -269,7 +269,7 @@ pointing at local input decoupling (F11), not at the converter.
 ## Running against real hardware
 
 ```
-pip install -e .[hardware]        # adds pyvisa
+pip install -e ".[hardware]"      # adds pyvisa
 python scripts/run_test.py --serial <board-serial> --operator "<name>"
 ```
 
