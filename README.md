@@ -107,7 +107,11 @@ the rationale); the load-bearing ones:
 The recovery limit (200 us) is a provisional working number taken from the
 test specification. The production limit should be set from data — golden
 population mean + 3 sigma — once one exists; `analysis/statistics.py` has the
-helper, and the committed golden run suggests the real number is nearer 30 us.
+helper (`recommended_limit`). For reference, across all 48 conditions of the
+committed golden run the worst mean + 3 sigma is 16.5 us, an order of
+magnitude inside the provisional limit — so on this rig 200 us would pass
+almost anything, which is exactly why it must be replaced with a number
+derived from real hardware rather than kept because it looks safe.
 
 ## Bench wiring
 
