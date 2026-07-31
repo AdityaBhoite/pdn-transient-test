@@ -64,6 +64,17 @@ acquisition:
 # On real hardware these are fixture resistors (only one 2380 is available);
 # they still count toward the budget and the runner includes them.
 
+# Ripple limits (ripple.limit_mvpp per rail) are deliberately NOT the annexure's
+# blanket "<50 mV p-p". Each switching rail gets ~1% of its own nominal — 1V8
+# 18 mV, 3V3 33 mV, 3V6 36 mV — because a percentage tracks what the downstream
+# logic actually sees, where one fixed 50 mV figure is 1.4% of +3V6 but 2.8% of
+# +1V8. +2V5 is held tighter still at 12 mV (~0.5%): it is an LDO feeding
+# noise-sensitive analog loads, has no switching ripple of its own, and being
+# quieter than the bucks is the reason it is an LDO. All four limits sit inside
+# the blanket 50 mV, so any rail passing here also passes the annexure figure —
+# the deviation can only ever fail a rail earlier, never let one through. They
+# remain provisional until a derivation from downstream load sensitivity exists.
+
 rails:
   "3V6":
     nominal_v: 3.610
@@ -80,8 +91,8 @@ rails:
     ripple:
       # Pass/fail is evaluated on the 20 MHz-limited value (industry
       # convention); the full-bandwidth value is always recorded alongside it.
-      # Limits are placeholders (~1% of nominal) pending a derivation from
-      # downstream load sensitivity.
+      # See the ripple-limit note above the rails block for where the per-rail
+      # limits come from.
       limit_mvpp: 36.0
       v_per_div: 0.010
       timebase_s_per_div: 1.0e-6

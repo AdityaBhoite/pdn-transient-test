@@ -1,8 +1,6 @@
 # pdn-transient-test
 
-![CI](https://github.com/OWNER/pdn-transient-test/actions/workflows/ci.yml/badge.svg)
-*(replace `OWNER` with the GitHub account after pushing; the workflow itself is in
-`.github/workflows/ci.yml` and runs lint, the test suite, and a full simulated run.)*
+![CI](https://github.com/AdityaBhoite/pdn-transient-test/actions/workflows/ci.yml/badge.svg)
 
 Automated load-transient test (annexure test T9) for a satellite payload power
 distribution network, with a full simulation backend so the entire system runs,
@@ -232,14 +230,33 @@ classical std would guard-band away most of the acceptance window.
 
 ## Sample output
 
-The repository includes one committed simulated run — the single directory
-under `results/` (`20260731T125455Z_golden_SIM-GOLDEN`, golden board, seed
+The repository includes two committed simulated runs, one directory each under
+`results/`. The first (`20260731T125455Z_golden_SIM-GOLDEN`, golden board, seed
 20260731): **1620 judged measurements, 0 failures**. Its `run_info.json`
 records the commit that produced it, so the code and the data can always be
 matched up.
 Golden +3V3 on the largest step, for reference:
 
 ![golden 3V3 10-90% at nominal line](docs/img/golden_3V3_10-90_nominal.png)
+
+A second committed run (`results/20260731T210707Z_sn017_SIM-SN017/`) is the
+`sn017` board at `--seed 42`: **1533 pass, 71 fail**, overall FAIL. Same
+code, same config, same command — only `--board` differs. All 71 failures
+are on +3V3; the other three rails are clean.
+
+| line | undershoot | pass | input sag | pass |
+|------|-----------|------|-----------|------|
+| 4.75 V | 150.6 mV | 2/10 | 252.9 mV | 0/10 |
+| 5.00 V | 126.7 mV | 7/10 | 229.2 mV | 0/10 |
+| 5.25 V | 105.3 mV | 10/10 | 208.7 mV | 0/10 |
+
+The rail-side failure is intermittent and line-dependent; the input-sag
+failure is not. Sag runs 209-253 mV against the +3V3 converter's 85 mV of
+dropout headroom, so the input node is degraded at every condition and only
+sometimes deep enough to push the converter out of regulation. A test
+watching only the rail would see an unexplained intermittent failure. That
+contrast is why the input node is captured on CH2. Open both `report.html`
+files side by side.
 
 ### The SN017 story
 
@@ -305,7 +322,7 @@ src/pdn_test/
   reporting/            CSV, waveform figures, self-contained HTML report
 scripts/run_test.py     CLI entry point
 tests/                  pytest suite (analysis maths, safety, sim round-trips)
-results/                one committed sample run
+results/                two committed sample runs (golden and sn017)
 docs/img/               figures used by this README
 ```
 
@@ -347,9 +364,13 @@ Honest limits of this rig, stated up front:
   modelled as mean subtraction rather than a 3.5 Hz high-pass, switching
   spikes only synthesised at ripple-capture sample rates.
 - The uncertainty inputs in `uncertainty.yaml` are datasheet-order-of-
-  magnitude values, not calibration-certificate values; ripple limits are
-  ~1%-of-nominal placeholders pending a derivation from downstream load
-  sensitivity.
+  magnitude values, not calibration-certificate values. The ripple limits are
+  per-rail rather than the annexure's blanket "<50 mV p-p" — ~1% of each
+  rail's own nominal (1V8 18 mV, 3V3 33 mV, 3V6 36 mV), and ~0.5% for the
+  +2V5 LDO (12 mV) because it feeds noise-sensitive analog loads. All four
+  are inside the 50 mV figure, so the deviation can only fail a rail earlier,
+  never let one through; the rationale is in `rails.yaml`. They stay
+  provisional pending a derivation from downstream load sensitivity.
 - The ringing-frequency signature (+/-20% of a golden reference) uses
   reference values measured on the *simulated* golden board; a hardware
   golden population must replace them. On dropout-limited captures (SN017)

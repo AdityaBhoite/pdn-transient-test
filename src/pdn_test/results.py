@@ -104,6 +104,10 @@ class ConditionSummary:
     compares ``n_pass`` against ``n_judged``; the gap to ``n_total`` is
     reported separately so a PASS on a partially-measurable metric is never
     mistaken for a clean sweep.
+
+    ``note`` qualifies the whole row for a reader: a value that is correct
+    but would otherwise be misread (a recovery time of exactly zero, say)
+    says here why it is what it is. It never changes the verdict.
     """
 
     rail: str
@@ -116,6 +120,7 @@ class ConditionSummary:
     n_pass: int | None  # None for informational metrics
     verdict: str  # "PASS" | "FAIL" | "INFO"
     n_judged: int | None = None  # None for informational metrics
+    note: str = ""
 
     @property
     def unmeasurable(self) -> int:

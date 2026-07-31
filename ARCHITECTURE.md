@@ -6,9 +6,9 @@ layers depend on each other, and where to go to change a given behaviour.
 `README.md` explains what the test does and how to run it. This document explains
 how the code is put together. Read the README first if you have not.
 
-**Scale.** 105 tracked files: 4507 lines of package source across 31 modules, 947
-lines of tests (94 test cases in 8 files), 258 lines of configuration, a 131-line
-CLI entry point, and one committed sample run (53 files, 9.7 MB).
+**Scale.** 160 tracked files: 4540 lines of package source across 31 modules, 1076
+lines of tests (99 test cases in 9 files), 268 lines of configuration, a 131-line
+CLI entry point, and two committed sample runs (53 files and 9.7 MiB each).
 
 ---
 
@@ -246,7 +246,7 @@ pdn-transient-test/
 │       ├── plots.py               120 lines  Per-condition 3-panel overlay figures
 │       └── html_report.py         208 lines  Self-contained report, base64-embedded PNGs
 │
-├── tests/                                    ── 94 test cases ──
+├── tests/                                    ── 99 test cases ──
 │   ├── conftest.py                  9 lines  config_dir fixture
 │   ├── test_transient_analysis.py 165 lines  21 tests — analysis maths vs known answers
 │   ├── test_sim_instruments.py    133 lines  14 tests — drivers through the simulator
@@ -255,19 +255,24 @@ pdn-transient-test/
 │   ├── test_board_models.py       101 lines  10 tests — golden passes, sn017 fails correctly
 │   ├── test_runner_safety.py      167 lines  10 tests — budget, refusals, shutdown ordering
 │   ├── test_uncertainty.py         73 lines  10 tests — budgets vs hand calculations
-│   └── test_provenance.py          46 lines   6 tests — traceability contract
+│   ├── test_provenance.py          46 lines   6 tests — traceability contract
+│   └── test_judging.py            129 lines   5 tests — verdict notes (zero recovery)
 │
-└── results/                                  ── One committed sample run (53 files) ──
-    └── 20260731T125455Z_golden_SIM-GOLDEN/
-        ├── measurements.csv       211 KB  2436 rows, one per (condition, capture, metric)
-        ├── summary.csv             17 KB  192 rows, per-condition statistics
-        ├── run_info.json            1 KB  Provenance + verdict, machine-readable
-        ├── report.html            2.9 MB  Self-contained; open this first
-        ├── run.log                2.0 MB  DEBUG log: every SCPI write and query
-        ├── plots/                          24 PNGs — {rail}_{line}V_{step}.png
-        │     3V6, 1V8, 3V3, 2V5  ×  4.75V, 5.00V, 5.25V  ×  10-90pct, 50-100pct
-        └── waveforms/                      24 NPZs — same naming, raw arrays + metadata
-              3V6, 1V8, 3V3, 2V5  ×  4.75V, 5.00V, 5.25V  ×  10-90pct, 50-100pct
+└── results/                                  ── Two committed sample runs (53 files each) ──
+    ├── 20260731T125455Z_golden_SIM-GOLDEN/   golden board, seed 20260731: 1620 pass, 0 fail
+    │   ├── measurements.csv       211 KB  2436 rows, one per (condition, capture, metric)
+    │   ├── summary.csv             17 KB  192 rows, per-condition statistics
+    │   ├── run_info.json            1 KB  Provenance + verdict, machine-readable
+    │   ├── report.html            2.9 MB  Self-contained; open this first
+    │   ├── run.log                2.0 MB  DEBUG log: every SCPI write and query
+    │   ├── plots/                          24 PNGs — {rail}_{line}V_{step}.png
+    │   │     3V6, 1V8, 3V3, 2V5  ×  4.75V, 5.00V, 5.25V  ×  10-90pct, 50-100pct
+    │   └── waveforms/                      24 NPZs — same naming, raw arrays + metadata
+    │         3V6, 1V8, 3V3, 2V5  ×  4.75V, 5.00V, 5.25V  ×  10-90pct, 50-100pct
+    └── 20260731T210707Z_sn017_SIM-SN017/     sn017 board, seed 42: 1533 pass, 71 fail
+          Identical file layout. Same code and config as the golden run — only
+          --board differs. All 71 failures are on +3V3 (undershoot and input sag);
+          read the two report.html files side by side.
 ```
 
 ★ marks the four files that carry the substance of the assessment: the virtual

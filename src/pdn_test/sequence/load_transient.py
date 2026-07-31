@@ -430,6 +430,7 @@ def _judge_condition(
         spec_high: float | None,
         note_fn=None,
         fail_target: dict[int, bool] | None = None,
+        summary_note: str = "",
     ) -> tuple[int, int]:
         """One metric across a capture list -> rows; returns (n_pass, n)."""
         target = rail_ok if fail_target is None else fail_target
@@ -478,6 +479,7 @@ def _judge_condition(
                 n_pass=n_pass,
                 n_judged=n_judged,
                 verdict=summary_verdict,
+                note=summary_note,
             )
         )
         return n_pass, n_judged
@@ -524,23 +526,48 @@ def _judge_condition(
     )
 
     # Recovery to the +/-1% band, both edges.
+    #
+    # A capture whose peak deviation never reaches the band edge recovers in
+    # exactly zero seconds — arithmetically correct (the rail was never out of
+    # regulation) and a genuine PASS, but a bare 0.00000e+00 alongside
+    # "10/10 PASS" reads like a default value or a measurement that failed to
+    # run. Both the per-capture row and the summary row say so explicitly; the
+    # verdict is untouched.
+    band_note = (
+        f"did not exit the +/-{runner.config.rails.recovery.band_pct:g}% band; "
+        "recovery is zero by definition"
+    )
+
+    def recovery_note(event: _Event) -> str:
+        return band_note if event.step.recovery_time_s == 0.0 else ""
+
+    def all_zero_note(values: list[float]) -> str:
+        measured = [v for v in values if not math.isnan(v)]
+        return band_note if measured and all(v == 0.0 for v in measured) else ""
+
+    recovery_rise = [e.step.recovery_time_s for e in rising]
+    recovery_fall = [e.step.recovery_time_s for e in falling]
     judge(
         rising,
         "recovery_rise",
-        [e.step.recovery_time_s for e in rising],
+        recovery_rise,
         "s",
         lambda v, ta: scope_t_unc(v, ta),
         None,
         recovery_limit_s,
+        note_fn=recovery_note,
+        summary_note=all_zero_note(recovery_rise),
     )
     judge(
         falling,
         "recovery_fall",
-        [e.step.recovery_time_s for e in falling],
+        recovery_fall,
         "s",
         lambda v, ta: scope_t_unc(v, ta),
         None,
         recovery_limit_s,
+        note_fn=recovery_note,
+        summary_note=all_zero_note(recovery_fall),
     )
 
     # Input-node sag on the load increase (F5 diagnostic). Judged only where

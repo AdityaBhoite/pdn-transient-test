@@ -102,9 +102,14 @@ def _summary_table(summaries: list[ConditionSummary]) -> str:
         # some captures must not read as though it had been assessed on all
         # of them, in either direction.
         n_pass = "" if s.n_pass is None else f"{s.n_pass}/{s.n_judged or s.n_total}"
-        note = ""
+        # Both qualifiers can apply at once; neither is allowed to hide the
+        # other.
+        notes = []
         if s.unmeasurable:
-            note = f"{s.unmeasurable} of {s.n_total} captures not measurable"
+            notes.append(f"{s.unmeasurable} of {s.n_total} captures not measurable")
+        if s.note:
+            notes.append(s.note)
+        note = "; ".join(notes)
         chip = {"PASS": True, "FAIL": False}.get(s.verdict)
         parts.append(
             f"<tr><td class='l'>{_esc(s.metric)}</td><td>{_esc(s.unit)}</td>"

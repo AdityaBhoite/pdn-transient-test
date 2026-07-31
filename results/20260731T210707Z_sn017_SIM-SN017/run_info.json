@@ -1,0 +1,27 @@
+{
+  "provenance": {
+    "run_id": "20260731T210707Z",
+    "timestamp_utc": "2026-07-31T21:07:07+00:00",
+    "git_commit": "40792f61ff8c504f05f40015b310af37bb76b2c1-dirty",
+    "config_hashes": {
+      "rails.yaml": "4bebd6ce9f867d536848f275e278b5be7d72b8c92ad49e5562d9b99bf1b9b164",
+      "instruments.yaml": "b3784845b641f7f8da2cc09cfd31934b659de1c41881b96a134188120f13d7c9",
+      "uncertainty.yaml": "5ee53638b4ae3818f98b0c527dcc7b1a8e6d5b1d6c901349e9b73fca6f7b5a7b"
+    },
+    "operator": "Aditya",
+    "board_model": "sn017",
+    "board_serial": "SIM-SN017",
+    "simulated": true,
+    "package_version": "0.1.0",
+    "python_version": "3.14.3",
+    "hostname": "LAPTOP-T92QGE9F"
+  },
+  "overall_pass": false,
+  "rows_passed": 1533,
+  "rows_failed": 71,
+  "rows_informational": 832,
+  "notes": [
+    "WARNING: requested 3.00 A on 1V8 exceeds the 2.00 A rating of TPSM82822ASILR; proceeding as specified (test parameter per annexure), NOT clamping",
+    "WARNING: requested 2.70 A on 1V8 exceeds the 2.00 A rating of TPSM82822ASILR; proceeding as specified (test parameter per annexure), NOT clamping"
+  ]
+}
