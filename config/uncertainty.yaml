@@ -1,0 +1,42 @@
+# Measurement uncertainty budget inputs.
+#
+# analysis/uncertainty.py combines these into a standard uncertainty u_c and an
+# expanded uncertainty U = k * u_c per measurement type. Pass/fail limits are
+# guard-banded: an upper spec limit becomes (limit - U), a lower limit becomes
+# (limit + U), so a PASS verdict is defensible against the spec.
+#
+# Instrument accuracy specs are treated as rectangular distributions
+# (u = a / sqrt(3)), the usual assumption when a manufacturer states +/-a with
+# no coverage information (GUM 4.3.7). Repeatability is added at run time as a
+# Type A component: the sample standard deviation of the repeats.
+#
+# The numbers below are taken from datasheet values from memory and are marked
+# accordingly. Before a hardware run they MUST be checked against the manuals
+# and the calibration certificates of the specific units on the bench.
+
+coverage_factor_k: 2.0    # ~95% coverage assuming a normal combined distribution
+
+dmm_dc_voltage:
+  # Keithley DMM6500, DCV, 10 V range, 1-year, Tcal +/- 5 degC.
+  # VERIFY against DMM6500 specifications ("DC voltage accuracy") and the
+  # unit's calibration certificate.
+  ppm_of_reading: 30.0
+  ppm_of_range: 5.0
+  range_v: 10.0
+
+scope_voltage:
+  # Keysight DSOX6004A vertical system.
+  # Gain accuracy: datasheet states +/-2% of full scale (VERIFY; some entries
+  # give +/-3% at the most sensitive ranges). Full scale = 8 div * V/div.
+  gain_pct_of_full_scale: 2.0
+  # 8-bit ADC: quantisation uncertainty = LSB / sqrt(12), LSB = full_scale/256.
+  adc_bits: 8
+  # Passive 10:1 probe attenuation tolerance, typical +/-1% of reading.
+  # VERIFY against the probe datasheet; use the cal-cert value if available.
+  probe_pct_of_reading: 1.0
+
+scope_time:
+  # DSOX6004A timebase accuracy, +/- ppm of reading. VERIFY; datasheet-class
+  # oscillators are ~25 ppm or better. Negligible against the 200 us recovery
+  # limit but carried so every row has a complete budget.
+  timebase_ppm: 25.0

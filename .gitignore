@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Editor
+.vscode/
+.idea/
+
+# Scratch output from local experimentation (committed sample runs are added explicitly)
+results/scratch/

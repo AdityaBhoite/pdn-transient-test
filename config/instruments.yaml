@@ -1,0 +1,46 @@
+# Instrument addressing and bench constants.
+#
+# Resource strings are examples: substitute the serial numbers of your units
+# (find them with `pyvisa-shell` -> `list`). None of this file is used in
+# --simulate mode except the channel map and bench constants.
+
+visa:
+  # pyvisa backend: "" selects the default installed VISA (NI, Keysight IO
+  # Libraries); "@py" selects the pure-Python pyvisa-py backend.
+  backend: ""
+
+psu:
+  model: "Keithley 2230-30-1"
+  resource: "USB0::0x05E6::0x2230::9010001::INSTR"
+  timeout_ms: 5000
+  # CH1/CH2 are 30 V / 1.5 A; CH3 is 6 V / 5 A. The +5V_Reg input needs up to
+  # ~2.1 A at low line, so it must be sourced from CH3.
+  channel: 3
+  settle_s: 0.2
+
+eload:
+  model: "Keithley 2380"
+  resource: "USB0::0x05E6::0x2380::8020001::INSTR"
+  timeout_ms: 5000
+  settle_s: 0.1
+
+scope:
+  model: "Keysight DSOX6004A"
+  resource: "USB0::0x2A8D::0x1770::MY00000000::INSTR"
+  timeout_ms: 10000
+  # Fixed channel assignment per annexure T9:
+  #   CH1 rail under test (AC), CH2 rail input node (AC), CH3 load current
+  #   monitor, CH4 PGood of the rail under test (DC).
+  channels:
+    rail: 1
+    vin: 2
+    current: 3
+    pgood: 4
+  # CH3 transducer gain. With a current probe at 1 V/A the trigger level and
+  # di/dt extraction below both scale through this single constant.
+  current_monitor_v_per_a: 1.0
+
+dmm:
+  model: "Keithley DMM6500"
+  resource: "USB0::0x05E6::0x6500::04000001::INSTR"
+  timeout_ms: 5000

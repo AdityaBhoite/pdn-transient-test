@@ -1,0 +1,188 @@
+﻿# Rail definitions and test plan for the PDN load-transient test (annexure T9).
+#
+# Topology: +5V_Reg -> U19 (TPSM33625, 1 MHz buck) -> +3V6 intermediate rail.
+# +1V8, +3V3 (TPSM82822, 4 MHz bucks) and +2V5 (TPS7A4501 LDO) all hang off +3V6.
+#
+# The single hard constraint in this file is the +3V6 reflected-current budget.
+# Every amp drawn from a downstream rail reflects into +3V6 as
+#
+#   I_3V6 = I_2V5 + 0.556 * I_1V8 + 1.014 * I_3V3   (+ any direct +3V6 load)
+#
+# where the coefficients are V_out / (V_in * eta) with eta = 0.90 assumed buck
+# efficiency (2V5 is an LDO: I_in = I_out, coefficient 1.0).
+# At the annexure per-rail maxima (1.5 + 0.556*3.0 + 1.014*3.0) the total is
+# 6.2 A against U19's 2.5 A rating, so the rails can NOT be tested at their
+# maxima simultaneously. The step levels below are chosen so that
+# (static loads on the other rails) + (step high level on the rail under test)
+# stays inside the 2.5 A budget; the runner recomputes and enforces this before
+# every step regardless of what this file says.
+
+supply:
+  nominal_v: 5.00
+  # Line sweep per annexure T9 step 7. Low line (4.75 V) is where failure mode
+  # F5 (loss of +3V3 dropout headroom) bites hardest.
+  line_levels_v: [4.75, 5.00, 5.25]
+  # PSU current limit, set BEFORE output enable. Worst-case input current is
+  # ~2.5 A * 3.6 V / (0.90 * 4.75 V) = 2.1 A; 4.0 A leaves inrush headroom
+  # while still protecting the harness.
+  current_limit_a: 4.0
+
+budget:
+  # Maximum permitted reflected current into +3V6 (= U19 rating).
+  reflected_limit_a: 2.5
+  # Reflection coefficients into +3V6, keyed by rail name.
+  # 3V6 loads count 1:1 (a direct load on the node itself).
+  reflection_coefficients:
+    "3V6": 1.0
+    "2V5": 1.0     # LDO: input current equals output current
+    "1V8": 0.556   # 1.8 / (3.6 * 0.90)
+    "3V3": 1.014   # 3.285 / (3.6 * 0.90)
+
+recovery:
+  # Recovery band is +/-1% of nominal around the post-step steady state.
+  # The rail spec is +/-5%, but the DC error budget already consumes ~2.5% of
+  # it; a 1% band keeps the transient budget separable from the DC budget.
+  band_pct: 1.0
+  # PROVISIONAL working limit. The production limit should be set from data:
+  # golden-board mean + 3 sigma once a population of golden captures exists.
+  limit_s: 200.0e-6
+
+acquisition:
+  # Transient repetition per annexure T9 step 4.
+  rep_rate_hz: 100.0
+  duty: 0.5
+  n_captures: 10          # consecutive events per condition (T9 step 6)
+  # Scope timebase for transient captures: 10 div * 50 us = 500 us window.
+  timebase_s_per_div: 50.0e-6
+  # Timebase delay (trigger to screen centre): +150 us puts the trigger 20%
+  # from the left edge -> 100 us pre-step baseline, 400 us post-step.
+  timebase_position_s: 150.0e-6
+
+# Static loads for the rails NOT under test (composite profile A6).
+# With all statics applied the reflected total is
+#   0.15 + 0.556*0.30 + 1.014*0.40 = 0.72 A, leaving 1.78 A of budget.
+# On real hardware these are fixture resistors (only one 2380 is available);
+# they still count toward the budget and the runner includes them.
+
+rails:
+  "3V6":
+    nominal_v: 3.610
+    tolerance_pct: 5.0
+    device: "TPSM33625RDNR"
+    device_rating_a: 2.5
+    switching_freq_hz: 1.0e+6
+    static_load_a: 0.0        # no direct static load on the intermediate rail
+    dc_check:
+      load_a: 0.5
+      dmm_range_v: 10.0
+      nplc: 1.0
+      n_readings: 5
+    ripple:
+      # Pass/fail is evaluated on the 20 MHz-limited value (industry
+      # convention); the full-bandwidth value is always recorded alongside it.
+      # Limits are placeholders (~1% of nominal) pending a derivation from
+      # downstream load sensitivity.
+      limit_mvpp: 36.0
+      v_per_div: 0.010
+      timebase_s_per_div: 1.0e-6
+      n_readings: 5
+    transient:
+      # Budget: statics on others reflect 0.72 A; 0.72 + 1.0*1.5 = 2.22 A <= 2.5 A.
+      # The annexure maximum (2.5 A) would exceed the budget once statics are on.
+      max_step_a: 1.5
+      steps: [[0.50, 1.00], [0.10, 0.90]]
+      rail_v_per_div: 0.050
+      vin_v_per_div: 0.100    # CH2 watches +5V_Reg at U19's input for this rail
+      input_sag_limit_mv: null   # informational only; no dropout concern at U19 input
+    ringing_ref_hz: 30.0e+3    # golden simulation board; provisional until a
+    ringing_tol_pct: 20.0     # hardware population exists
+
+  "1V8":
+    nominal_v: 1.800
+    tolerance_pct: 5.0
+    device: "TPSM82822ASILR"
+    device_rating_a: 2.0
+    switching_freq_hz: 4.0e+6
+    static_load_a: 0.30
+    dc_check:
+      load_a: 0.3
+      dmm_range_v: 10.0
+      nplc: 1.0
+      n_readings: 5
+    ripple:
+      limit_mvpp: 18.0
+      v_per_div: 0.010
+      timebase_s_per_div: 1.0e-6
+      n_readings: 5
+    transient:
+      # The annexure states 3.0 A on a 2.0 A device. 3.0 A is kept here as the
+      # stated test parameter; the runner logs a warning (it does NOT clamp)
+      # because it exceeds device_rating_a.
+      # Budget: 0.15 + 1.014*0.40 + 0.556*3.0 = 2.22 A <= 2.5 A -> feasible.
+      max_step_a: 3.0
+      steps: [[0.50, 1.00], [0.10, 0.90]]
+      rail_v_per_div: 0.050
+      vin_v_per_div: 0.100    # CH2 watches +3V6 at this converter's input pins
+      input_sag_limit_mv: null   # 1.8 V from 3.6 V: no dropout concern; recorded only
+    ringing_ref_hz: 150.0e+3
+    ringing_tol_pct: 20.0
+
+  "3V3":
+    nominal_v: 3.285
+    tolerance_pct: 5.0
+    device: "TPSM82822ASILR"
+    device_rating_a: 2.0
+    switching_freq_hz: 4.0e+6
+    static_load_a: 0.40
+    dc_check:
+      load_a: 0.4
+      dmm_range_v: 10.0
+      nplc: 1.0
+      n_readings: 5
+    ripple:
+      limit_mvpp: 33.0
+      v_per_div: 0.010
+      timebase_s_per_div: 1.0e-6
+      n_readings: 5
+    transient:
+      # The annexure's 3.0 A exceeds both the 2.0 A device rating and the
+      # +3V6 budget (0.32 + 1.014*2.7 = 3.06 A on the 10->90% step), so the
+      # runner would refuse it. 2.0 A is the largest step that fits:
+      # 0.15 + 0.556*0.30 + 1.014*2.0 = 2.35 A <= 2.5 A.
+      max_step_a: 2.0
+      steps: [[0.50, 1.00], [0.10, 0.90]]
+      rail_v_per_div: 0.050
+      vin_v_per_div: 0.100    # CH2 watches +3V6 at this converter's input pins
+      # F5: 3.285 V out + 2.0 A * 120 mOhm max dropout resistance needs
+      # 3.525 V in; 3.610 - 3.525 = 85 mV of headroom. A +3V6 sag beyond this
+      # during the step puts the converter into dropout.
+      input_sag_limit_mv: 85.0
+    ringing_ref_hz: 120.0e+3
+    ringing_tol_pct: 20.0
+
+  "2V5":
+    nominal_v: 2.493
+    tolerance_pct: 5.0
+    device: "TPS7A4501KTTR"
+    device_rating_a: 1.5
+    switching_freq_hz: null   # LDO - no switching ripple of its own
+    static_load_a: 0.15
+    dc_check:
+      load_a: 0.15
+      dmm_range_v: 10.0
+      nplc: 1.0
+      n_readings: 5
+    ripple:
+      limit_mvpp: 12.0
+      v_per_div: 0.010
+      timebase_s_per_div: 1.0e-6
+      n_readings: 5
+    transient:
+      # Budget: 0.556*0.30 + 1.014*0.40 + 1.0*1.5 = 2.07 A <= 2.5 A.
+      max_step_a: 1.5
+      steps: [[0.50, 1.00], [0.10, 0.90]]
+      rail_v_per_div: 0.050
+      vin_v_per_div: 0.100    # CH2 watches +3V6 at the LDO input
+      input_sag_limit_mv: null   # ~0.8 V of headroom at the LDO; recorded only
+    ringing_ref_hz: 80.0e+3
+    ringing_tol_pct: 20.0
