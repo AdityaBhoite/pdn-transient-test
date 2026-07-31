@@ -228,9 +228,11 @@ classical std would guard-band away most of the acceptance window.
 
 ## Sample output
 
-The repository includes one committed simulated run
-(`results/20260731T124013Z_golden_SIM-GOLDEN/`, golden board, seed 20260731,
-provenance in `run_info.json`): **1620 judged measurements, 0 failures**.
+The repository includes one committed simulated run — the single directory
+under `results/` (`20260731T124759Z_golden_SIM-GOLDEN`, golden board, seed
+20260731): **1620 judged measurements, 0 failures**. Its `run_info.json`
+records the commit that produced it, so the code and the data can always be
+matched up.
 Golden +3V3 on the largest step, for reference:
 
 ![golden 3V3 10-90% at nominal line](docs/img/golden_3V3_10-90_nominal.png)
