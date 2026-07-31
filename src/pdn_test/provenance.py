@@ -43,7 +43,10 @@ def _git_commit() -> str:
     """Return the current commit hash, or a truthful placeholder.
 
     A dirty working tree is flagged, because results produced from uncommitted
-    code cannot be reproduced from the hash alone.
+    code cannot be reproduced from the hash alone. Run *outputs* under
+    ``results/`` are excluded from the dirty check: they are data, not code,
+    and a bench PC accumulating past runs would otherwise stamp every run
+    dirty forever.
     """
     try:
         commit = subprocess.run(
@@ -54,7 +57,7 @@ def _git_commit() -> str:
             check=True,
         ).stdout.strip()
         status = subprocess.run(
-            ["git", "status", "--porcelain"],
+            ["git", "status", "--porcelain", "--", ".", ":(exclude)results"],
             capture_output=True,
             text=True,
             timeout=10,
