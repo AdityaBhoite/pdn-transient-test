@@ -291,6 +291,10 @@ Points to check first:
 
 ## Repository layout
 
+`ARCHITECTURE.md` is the full map: every file, the layer dependencies, the data
+flow through one run, and a table of where to go to change a given behaviour.
+The short version:
+
 ```
 config/                 rails.yaml, instruments.yaml, uncertainty.yaml
 src/pdn_test/
