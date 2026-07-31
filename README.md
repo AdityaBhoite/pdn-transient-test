@@ -229,7 +229,7 @@ classical std would guard-band away most of the acceptance window.
 ## Sample output
 
 The repository includes one committed simulated run
-(`results/20260731T115957Z_golden_SIM-GOLDEN/`, golden board, seed 20260731,
+(`results/20260731T124013Z_golden_SIM-GOLDEN/`, golden board, seed 20260731,
 provenance in `run_info.json`): **1620 judged measurements, 0 failures**.
 Golden +3V3 on the largest step, for reference:
 
