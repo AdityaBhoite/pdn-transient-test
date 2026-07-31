@@ -231,7 +231,7 @@ classical std would guard-band away most of the acceptance window.
 ## Sample output
 
 The repository includes two committed simulated runs, one directory each under
-`results/`. The first (`20260731T125455Z_golden_SIM-GOLDEN`, golden board, seed
+`results/`. The first (`20260731T222806Z_golden_SIM-GOLDEN`, golden board, seed
 20260731): **1620 judged measurements, 0 failures**. Its `run_info.json`
 records the commit that produced it, so the code and the data can always be
 matched up.
@@ -239,7 +239,7 @@ Golden +3V3 on the largest step, for reference:
 
 ![golden 3V3 10-90% at nominal line](docs/img/golden_3V3_10-90_nominal.png)
 
-A second committed run (`results/20260731T210707Z_sn017_SIM-SN017/`) is the
+A second committed run (`results/20260731T222826Z_sn017_SIM-SN017/`) is the
 `sn017` board at `--seed 42`: **1533 pass, 71 fail**, overall FAIL. Same
 code, same config, same command — only `--board` differs. All 71 failures
 are on +3V3; the other three rails are clean.
@@ -260,24 +260,29 @@ files side by side.
 
 ### The SN017 story
 
-`--board sn017` models a board with degraded local input decoupling at the
-+3V3 converter — one physical parameter changed from golden. Run summary for
-the +3V3 10->90% step (seed 42):
+`--board sn017` models a board with degraded local input decoupling at U7,
+the +3V3 converter — one physical parameter changed from golden. The
+per-condition numbers are in the table above; this is the mechanism behind
+them.
 
-| Line | Undershoot (per-capture) | mean / max | +3V6 sag at the 3V3 input | mean sag | Recovery | PGood |
-|---|---|---|---|---|---|---|
-| 4.75 V | **2/10 pass — FAIL** | 151 / 214 mV | **0/10 pass — FAIL** | 253 mV | 10/10 pass | holds |
-| 5.00 V | **7/10 pass — FAIL** | 127 / 146 mV | **0/10 pass — FAIL** | 229 mV | 10/10 pass | holds |
-| 5.25 V | 10/10 pass | 105 / 129 mV | **0/10 pass — FAIL** | 209 mV | 10/10 pass | holds |
+Almost everything on this board is fine. DC and ripple pass on every rail,
+PGood never deasserts, recovery passes 10/10 at every condition, and the
++3V6 rail's own direct load step passes. The single defect is how far +3V3
+dips during its own load step — and it only bites some of the time. Measured
+on CH1 alone the board is an infuriating intermittent: a few captures in ten,
+worse on some days than others, with nothing else on the report to explain
+it.
 
-DC and ripple pass on every rail; the +3V6 rail's own direct load step also
-passes. Measured on CH1 alone this board is an infuriating intermittent — a
-few captures in ten, worse on some days than others. CH2 turns it into a
-deterministic diagnosis: the input node at the +3V3 converter sags ~230 mV
-against 85 mV of dropout headroom on *every* step, the converter loses input
-headroom whenever the sag is deep enough, and low line (where U19 has the
-least duty margin) makes it much worse — failure mode F5's exact signature,
-pointing at local input decoupling (F11), not at the converter.
+CH2 turns that into a deterministic diagnosis. U7 needs
+`3.285 V + 2.0 A x 120 mOhm = 3.525 V` at its input pins, and +3V6 sits at
+3.610 V nominal — 85 mV of dropout headroom. The measured sag at those pins
+is 209-253 mV on the 10->90% step, and never below 134 mV on any condition
+in the run. The converter is being starved on *every* capture, not on the
+ones that fail. What varies is only whether the starvation is deep enough to
+push it out of regulation, which is why low line — where U19 has the least
+duty margin — loses 8 captures in 10 while high line loses none. That is
+failure mode F5's exact signature, and it points at local input decoupling
+(F11), not at the converter.
 
 ![sn017 3V3 10-90% at nominal line](docs/img/sn017_3V3_10-90_nominal.png)
 

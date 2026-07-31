@@ -1,12 +1,12 @@
-# run_id: 20260731T210707Z
-# timestamp_utc: 2026-07-31T21:07:07+00:00
-# git_commit: 40792f61ff8c504f05f40015b310af37bb76b2c1-dirty
+# run_id: 20260731T222826Z
+# timestamp_utc: 2026-07-31T22:28:26+00:00
+# git_commit: 49e44a04b98b465e001bc8dc3c2c291140894bd6
 # operator: Aditya
 # board_model: sn017
 # board_serial: SIM-SN017
 # simulated: True
 # package_version: 0.1.0
-# config_sha256[rails.yaml]: 4bebd6ce9f867d536848f275e278b5be7d72b8c92ad49e5562d9b99bf1b9b164
+# config_sha256[rails.yaml]: 1ece640ee3de8cc359ef767d9359b334077559274cfa82ee8e1361ae9ceea5fa
 # config_sha256[instruments.yaml]: b3784845b641f7f8da2cc09cfd31934b659de1c41881b96a134188120f13d7c9
 # config_sha256[uncertainty.yaml]: 5ee53638b4ae3818f98b0c527dcc7b1a8e6d5b1d6c901349e9b73fca6f7b5a7b
 rail,line_v,step,metric,unit,n,mean,std,min,max,n_pass,n_judged,n_total,verdict

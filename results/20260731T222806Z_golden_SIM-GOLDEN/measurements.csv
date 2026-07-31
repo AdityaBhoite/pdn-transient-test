@@ -1,12 +1,12 @@
-# run_id: 20260731T125455Z
-# timestamp_utc: 2026-07-31T12:54:55+00:00
-# git_commit: 60e04a052a0c03ab5e9df2b421497e24396c037e
-# operator: A. Bhoite
+# run_id: 20260731T222806Z
+# timestamp_utc: 2026-07-31T22:28:06+00:00
+# git_commit: 49e44a04b98b465e001bc8dc3c2c291140894bd6
+# operator: Aditya
 # board_model: golden
 # board_serial: SIM-GOLDEN
 # simulated: True
 # package_version: 0.1.0
-# config_sha256[rails.yaml]: 4bebd6ce9f867d536848f275e278b5be7d72b8c92ad49e5562d9b99bf1b9b164
+# config_sha256[rails.yaml]: 1ece640ee3de8cc359ef767d9359b334077559274cfa82ee8e1361ae9ceea5fa
 # config_sha256[instruments.yaml]: b3784845b641f7f8da2cc09cfd31934b659de1c41881b96a134188120f13d7c9
 # config_sha256[uncertainty.yaml]: 5ee53638b4ae3818f98b0c527dcc7b1a8e6d5b1d6c901349e9b73fca6f7b5a7b
 rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high,expanded_uncertainty,pass_guardbanded,pass_raw_spec,note
@@ -34,24 +34,24 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 3V6,4.75,overshoot,50-100%,8,0.041024746,V,,0.1805,,0.17106724,0.0094327625,true,true,
 3V6,4.75,overshoot,50-100%,9,0.045712775,V,,0.1805,,0.17106436,0.0094356359,true,true,
 3V6,4.75,recovery_rise,50-100%,0,7.40625e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
-3V6,4.75,recovery_rise,50-100%,1,0,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
-3V6,4.75,recovery_rise,50-100%,2,0,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
+3V6,4.75,recovery_rise,50-100%,1,0,s,,0.0002,,0.00019899783,1.002167e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,4.75,recovery_rise,50-100%,2,0,s,,0.0002,,0.00019899783,1.002167e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,4.75,recovery_rise,50-100%,3,7.5892857e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
-3V6,4.75,recovery_rise,50-100%,4,0,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
+3V6,4.75,recovery_rise,50-100%,4,0,s,,0.0002,,0.00019899783,1.002167e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,4.75,recovery_rise,50-100%,5,6.9133333e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
 3V6,4.75,recovery_rise,50-100%,6,7.2933333e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
 3V6,4.75,recovery_rise,50-100%,7,7.11875e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
 3V6,4.75,recovery_rise,50-100%,8,7.2032258e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
 3V6,4.75,recovery_rise,50-100%,9,7.6129032e-06,s,,0.0002,,0.00019899783,1.002167e-06,true,true,
-3V6,4.75,recovery_fall,50-100%,0,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
+3V6,4.75,recovery_fall,50-100%,0,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,4.75,recovery_fall,50-100%,1,7.4965517e-06,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
-3V6,4.75,recovery_fall,50-100%,2,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
-3V6,4.75,recovery_fall,50-100%,3,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
+3V6,4.75,recovery_fall,50-100%,2,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,4.75,recovery_fall,50-100%,3,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,4.75,recovery_fall,50-100%,4,7.8166667e-06,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
-3V6,4.75,recovery_fall,50-100%,5,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
+3V6,4.75,recovery_fall,50-100%,5,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,4.75,recovery_fall,50-100%,6,6.603125e-06,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
 3V6,4.75,recovery_fall,50-100%,7,6.409375e-06,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
-3V6,4.75,recovery_fall,50-100%,8,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
+3V6,4.75,recovery_fall,50-100%,8,0,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,4.75,recovery_fall,50-100%,9,8.1e-06,s,,0.0002,,0.00019049746,9.5025394e-06,true,true,
 3V6,4.75,input_sag,50-100%,0,0.0063589255,V,,,,,,,,informational (no dropout concern on this rail)
 3V6,4.75,input_sag,50-100%,1,0.0063483503,V,,,,,,,,informational (no dropout concern on this rail)
@@ -237,25 +237,25 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 3V6,5,overshoot,50-100%,8,0.040611781,V,,0.1805,,0.17005022,0.010449776,true,true,
 3V6,5,overshoot,50-100%,9,0.04147261,V,,0.1805,,0.17004977,0.010450226,true,true,
 3V6,5,recovery_rise,50-100%,0,8.2e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
-3V6,5,recovery_rise,50-100%,1,0,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
+3V6,5,recovery_rise,50-100%,1,0,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5,recovery_rise,50-100%,2,7.3033333e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
 3V6,5,recovery_rise,50-100%,3,8.5e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
 3V6,5,recovery_rise,50-100%,4,7.6137931e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
-3V6,5,recovery_rise,50-100%,5,0,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
+3V6,5,recovery_rise,50-100%,5,0,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5,recovery_rise,50-100%,6,7.096875e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
-3V6,5,recovery_rise,50-100%,7,0,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
+3V6,5,recovery_rise,50-100%,7,0,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5,recovery_rise,50-100%,8,6.1172414e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
 3V6,5,recovery_rise,50-100%,9,6.816129e-06,s,,0.0002,,0.0001969121,3.0878979e-06,true,true,
 3V6,5,recovery_fall,50-100%,0,8.0870968e-06,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
 3V6,5,recovery_fall,50-100%,1,7.7964286e-06,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
-3V6,5,recovery_fall,50-100%,2,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
-3V6,5,recovery_fall,50-100%,3,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
-3V6,5,recovery_fall,50-100%,4,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
+3V6,5,recovery_fall,50-100%,2,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5,recovery_fall,50-100%,3,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5,recovery_fall,50-100%,4,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5,recovery_fall,50-100%,5,7.7882353e-06,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
-3V6,5,recovery_fall,50-100%,6,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
+3V6,5,recovery_fall,50-100%,6,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5,recovery_fall,50-100%,7,8.1032258e-06,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
-3V6,5,recovery_fall,50-100%,8,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
-3V6,5,recovery_fall,50-100%,9,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,
+3V6,5,recovery_fall,50-100%,8,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5,recovery_fall,50-100%,9,0,s,,0.0002,,0.00019179325,8.2067542e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5,input_sag,50-100%,0,0.0069839255,V,,,,,,,,informational (no dropout concern on this rail)
 3V6,5,input_sag,50-100%,1,0.0066782995,V,,,,,,,,informational (no dropout concern on this rail)
 3V6,5,input_sag,50-100%,2,0.0071489002,V,,,,,,,,informational (no dropout concern on this rail)
@@ -439,26 +439,26 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 3V6,5.25,overshoot,50-100%,7,0.043488261,V,,0.1805,,0.17040457,0.010095427,true,true,
 3V6,5.25,overshoot,50-100%,8,0.04023953,V,,0.1805,,0.17040637,0.01009363,true,true,
 3V6,5.25,overshoot,50-100%,9,0.040498625,V,,0.1805,,0.17040623,0.010093768,true,true,
-3V6,5.25,recovery_rise,50-100%,0,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
-3V6,5.25,recovery_rise,50-100%,1,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
+3V6,5.25,recovery_rise,50-100%,0,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5.25,recovery_rise,50-100%,1,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5.25,recovery_rise,50-100%,2,8.2e-06,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
 3V6,5.25,recovery_rise,50-100%,3,8.403125e-06,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
 3V6,5.25,recovery_rise,50-100%,4,8.9941176e-06,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
 3V6,5.25,recovery_rise,50-100%,5,6.6121212e-06,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
-3V6,5.25,recovery_rise,50-100%,6,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
-3V6,5.25,recovery_rise,50-100%,7,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
+3V6,5.25,recovery_rise,50-100%,6,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5.25,recovery_rise,50-100%,7,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5.25,recovery_rise,50-100%,8,7.1032258e-06,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
-3V6,5.25,recovery_rise,50-100%,9,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,
-3V6,5.25,recovery_fall,50-100%,0,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
+3V6,5.25,recovery_rise,50-100%,9,0,s,,0.0002,,0.00019019687,9.8031309e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5.25,recovery_fall,50-100%,0,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5.25,recovery_fall,50-100%,1,6.796875e-06,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
-3V6,5.25,recovery_fall,50-100%,2,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
+3V6,5.25,recovery_fall,50-100%,2,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5.25,recovery_fall,50-100%,3,7.9e-06,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
 3V6,5.25,recovery_fall,50-100%,4,7.7121212e-06,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
 3V6,5.25,recovery_fall,50-100%,5,7.8035714e-06,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
-3V6,5.25,recovery_fall,50-100%,6,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
+3V6,5.25,recovery_fall,50-100%,6,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5.25,recovery_fall,50-100%,7,7.5035714e-06,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
-3V6,5.25,recovery_fall,50-100%,8,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
-3V6,5.25,recovery_fall,50-100%,9,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,
+3V6,5.25,recovery_fall,50-100%,8,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V6,5.25,recovery_fall,50-100%,9,0,s,,0.0002,,0.00018992295,1.0077047e-05,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V6,5.25,input_sag,50-100%,0,0.0071467851,V,,,,,,,,informational (no dropout concern on this rail)
 3V6,5.25,input_sag,50-100%,1,0.0074344332,V,,,,,,,,informational (no dropout concern on this rail)
 3V6,5.25,input_sag,50-100%,2,0.0058238156,V,,,,,,,,informational (no dropout concern on this rail)
@@ -1251,26 +1251,26 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 3V3,4.75,overshoot,50-100%,7,0.031180203,V,,0.16425,,0.15457506,0.0096749387,true,true,
 3V3,4.75,overshoot,50-100%,8,0.029822864,V,,0.16425,,0.15457563,0.0096743681,true,true,
 3V3,4.75,overshoot,50-100%,9,0.031936865,V,,0.16425,,0.15457473,0.0096752678,true,true,
-3V3,4.75,recovery_rise,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_rise,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,
-3V3,4.75,recovery_fall,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,
+3V3,4.75,recovery_rise,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_rise,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,4.75,recovery_fall,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V3,4.75,input_sag,50-100%,0,0.029189932,V,,0.085,,0.066209837,0.018790163,true,true,vs 85 mV dropout headroom (F5)
 3V3,4.75,input_sag,50-100%,1,0.031533418,V,,0.085,,0.066209332,0.018790668,true,true,vs 85 mV dropout headroom (F5)
 3V3,4.75,input_sag,50-100%,2,0.028603003,V,,0.085,,0.066209957,0.018790043,true,true,vs 85 mV dropout headroom (F5)
@@ -1454,26 +1454,26 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 3V3,5,overshoot,50-100%,7,0.030236887,V,,0.16425,,0.15463437,0.0096156336,true,true,
 3V3,5,overshoot,50-100%,8,0.032236675,V,,0.16425,,0.1546335,0.0096164998,true,true,
 3V3,5,overshoot,50-100%,9,0.029826565,V,,0.16425,,0.15463454,0.0096154628,true,true,
-3V3,5,recovery_rise,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_rise,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5,recovery_fall,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,
+3V3,5,recovery_rise,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_rise,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5,recovery_fall,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V3,5,input_sag,50-100%,0,0.027366751,V,,0.085,,0.065606978,0.019393022,true,true,vs 85 mV dropout headroom (F5)
 3V3,5,input_sag,50-100%,1,0.030485406,V,,0.085,,0.065606358,0.019393642,true,true,vs 85 mV dropout headroom (F5)
 3V3,5,input_sag,50-100%,2,0.028393613,V,,0.085,,0.065606781,0.019393219,true,true,vs 85 mV dropout headroom (F5)
@@ -1657,26 +1657,26 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 3V3,5.25,overshoot,50-100%,7,0.031353638,V,,0.16425,,0.15483233,0.0094176668,true,true,
 3V3,5.25,overshoot,50-100%,8,0.030474831,V,,0.16425,,0.15483272,0.0094172822,true,true,
 3V3,5.25,overshoot,50-100%,9,0.030016392,V,,0.16425,,0.15483291,0.0094170859,true,true,
-3V3,5.25,recovery_rise,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_rise,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,
-3V3,5.25,recovery_fall,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,
+3V3,5.25,recovery_rise,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_rise,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,0,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,1,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,2,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,3,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,4,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,5,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,6,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,7,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,8,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
+3V3,5.25,recovery_fall,50-100%,9,0,s,,0.0002,,0.0002,0,true,true,did not exit the +/-1% band; recovery is zero by definition
 3V3,5.25,input_sag,50-100%,0,0.022542301,V,,0.085,,0.066223437,0.018776563,true,true,vs 85 mV dropout headroom (F5)
 3V3,5.25,input_sag,50-100%,1,0.023709814,V,,0.085,,0.066223245,0.018776755,true,true,vs 85 mV dropout headroom (F5)
 3V3,5.25,input_sag,50-100%,2,0.025654611,V,,0.085,,0.066222904,0.018777096,true,true,vs 85 mV dropout headroom (F5)
@@ -1863,20 +1863,20 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 2V5,4.75,recovery_rise,50-100%,0,2.903125e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
 2V5,4.75,recovery_rise,50-100%,1,2.4e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
 2V5,4.75,recovery_rise,50-100%,2,2.5e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
-2V5,4.75,recovery_rise,50-100%,3,0,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
+2V5,4.75,recovery_rise,50-100%,3,0,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,4.75,recovery_rise,50-100%,4,2.71875e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
 2V5,4.75,recovery_rise,50-100%,5,2.5148148e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
-2V5,4.75,recovery_rise,50-100%,6,0,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
+2V5,4.75,recovery_rise,50-100%,6,0,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,4.75,recovery_rise,50-100%,7,3.003125e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
 2V5,4.75,recovery_rise,50-100%,8,2.9214286e-06,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
-2V5,4.75,recovery_rise,50-100%,9,0,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,
-2V5,4.75,recovery_fall,50-100%,0,0,s,,0.0002,,0.0001995337,4.662964e-07,true,true,
+2V5,4.75,recovery_rise,50-100%,9,0,s,,0.0002,,0.00019879948,1.2005187e-06,true,true,did not exit the +/-1% band; recovery is zero by definition
+2V5,4.75,recovery_fall,50-100%,0,0,s,,0.0002,,0.0001995337,4.662964e-07,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,4.75,recovery_fall,50-100%,1,2.396875e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
 2V5,4.75,recovery_fall,50-100%,2,2.9962963e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
-2V5,4.75,recovery_fall,50-100%,3,0,s,,0.0002,,0.0001995337,4.662964e-07,true,true,
+2V5,4.75,recovery_fall,50-100%,3,0,s,,0.0002,,0.0001995337,4.662964e-07,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,4.75,recovery_fall,50-100%,4,2.9064516e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
 2V5,4.75,recovery_fall,50-100%,5,3.1129032e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
-2V5,4.75,recovery_fall,50-100%,6,0,s,,0.0002,,0.0001995337,4.662964e-07,true,true,
+2V5,4.75,recovery_fall,50-100%,6,0,s,,0.0002,,0.0001995337,4.662964e-07,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,4.75,recovery_fall,50-100%,7,2.8882353e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
 2V5,4.75,recovery_fall,50-100%,8,2.99e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
 2V5,4.75,recovery_fall,50-100%,9,2.9142857e-06,s,,0.0002,,0.0001995337,4.6629641e-07,true,true,
@@ -2267,7 +2267,7 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 2V5,5.25,overshoot,50-100%,8,0.036403342,V,,0.12465,,0.11492483,0.0097251686,true,true,
 2V5,5.25,overshoot,50-100%,9,0.033829315,V,,0.12465,,0.11492607,0.0097239293,true,true,
 2V5,5.25,recovery_rise,50-100%,0,3.0178571e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
-2V5,5.25,recovery_rise,50-100%,1,0,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
+2V5,5.25,recovery_rise,50-100%,1,0,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,5.25,recovery_rise,50-100%,2,2.9e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
 2V5,5.25,recovery_rise,50-100%,3,2.5096774e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
 2V5,5.25,recovery_rise,50-100%,4,2.6e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
@@ -2276,7 +2276,7 @@ rail,line_v,test,step,capture,value,unit,spec_low,spec_high,guard_low,guard_high
 2V5,5.25,recovery_rise,50-100%,7,3.0034483e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
 2V5,5.25,recovery_rise,50-100%,8,2.7870968e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
 2V5,5.25,recovery_rise,50-100%,9,2.8774194e-06,s,,0.0002,,0.00019946687,5.3312964e-07,true,true,
-2V5,5.25,recovery_fall,50-100%,0,0,s,,0.0002,,0.00019969202,3.079842e-07,true,true,
+2V5,5.25,recovery_fall,50-100%,0,0,s,,0.0002,,0.00019969202,3.079842e-07,true,true,did not exit the +/-1% band; recovery is zero by definition
 2V5,5.25,recovery_fall,50-100%,1,2.7034483e-06,s,,0.0002,,0.00019969202,3.0798421e-07,true,true,
 2V5,5.25,recovery_fall,50-100%,2,2.8935484e-06,s,,0.0002,,0.00019969202,3.0798421e-07,true,true,
 2V5,5.25,recovery_fall,50-100%,3,2.8870968e-06,s,,0.0002,,0.00019969202,3.0798421e-07,true,true,
