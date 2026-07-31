@@ -123,7 +123,7 @@ _GOLDEN_RAILS: dict[str, RailModel] = {
         ring_freq_hz=150e3,
         ring_zeta=0.30,
         undershoot_mv_per_a=25.0,
-        input_sag_mv_per_a=25.0,
+        input_sag_mv_per_a=18.0,
         input_sag_sigma_rel=0.10,
         dropout_r_ohm=None,  # 1.8 V from 3.6 V: duty headroom is ample
     ),
@@ -138,7 +138,7 @@ _GOLDEN_RAILS: dict[str, RailModel] = {
         ring_freq_hz=120e3,
         ring_zeta=0.30,
         undershoot_mv_per_a=35.0,
-        input_sag_mv_per_a=25.0,
+        input_sag_mv_per_a=18.0,
         input_sag_sigma_rel=0.10,
         # F5: TPSM82822 near 100% duty behaves as V_out = V_in - I * R_do,
         # R_do = 120 mOhm maximum per the annexure.
@@ -155,14 +155,14 @@ _GOLDEN_RAILS: dict[str, RailModel] = {
         ring_freq_hz=80e3,
         ring_zeta=0.50,
         undershoot_mv_per_a=50.0,
-        input_sag_mv_per_a=25.0,
+        input_sag_mv_per_a=18.0,
         input_sag_sigma_rel=0.10,
         dropout_r_ohm=0.200,  # TPS7A4501 ~0.3 V dropout at 1.5 A; never binds here
     ),
 }
 
 # sn017 differs from golden in exactly one physical parameter: the local input
-# decoupling at the +3V3 converter is degraded, so its input node sags ~6x
+# decoupling at the +3V3 converter is degraded, so its input node sags ~8x
 # more per amp of reflected step. Everything else — including the +3V6 rail's
 # own direct-step response — is healthy, which is why the board passes every
 # other test.
@@ -171,7 +171,7 @@ _SN017_RAILS: dict[str, RailModel] = {
     "3V3": RailModel(
         **{
             **_GOLDEN_RAILS["3V3"].__dict__,
-            "input_sag_mv_per_a": 146.0,
+            "input_sag_mv_per_a": 141.0,
             "input_sag_sigma_rel": 0.11,
         }
     ),

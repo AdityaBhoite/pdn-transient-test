@@ -304,41 +304,69 @@ def pgood_deasserted(v_pgood: np.ndarray, logic_threshold_v: float = 1.5) -> boo
 def _estimate_ringing(t_from_edge: np.ndarray, residual: np.ndarray) -> tuple[float, float]:
     """Ring frequency and damping ratio from the post-step residual.
 
-    Method: restrict to the region where the residual is significant, take
-    interpolation-free zero crossings for the frequency, then fit the log of
-    the inter-crossing peak amplitudes for the logarithmic decrement
-    (zeta = delta / sqrt(4 pi^2 + delta^2)).
+    Method: a Schmitt-trigger state machine with hysteresis at the
+    significance threshold — the state flips only when the residual exceeds
+    the *opposite* threshold, so noise dithering around zero cannot
+    double-count crossings (a plain sign-change detector reads 2x the true
+    frequency on noisy data). Frequency comes from the mean interval between
+    state flips (one flip per half period); damping from the logarithmic
+    decrement of the per-lobe peak amplitudes,
+    zeta = delta / sqrt(4 pi^2 + delta^2).
 
     Returns:
-        (freq_hz, zeta), or (nan, nan) when there is no usable ring — a
-        heavily damped or noise-dominated response. NaN is the honest
-        answer there; downstream statistics ignore NaNs.
+        (freq_hz, zeta), or NaNs where there is no usable ring — a heavily
+        damped or noise-dominated response. NaN is the honest answer there;
+        downstream statistics ignore NaNs. Frequency requires at least three
+        flips (two full half-period intervals); zeta at least three lobes.
     """
     noise_floor = float(np.std(residual[-max(10, len(residual) // 5) :]))
-    threshold = max(3.0 * noise_floor, 0.05 * float(np.max(np.abs(residual))))
-    significant = np.nonzero(np.abs(residual) > threshold)[0]
+    threshold = max(3.0 * noise_floor, 0.08 * float(np.max(np.abs(residual))))
+
+    state = np.where(residual > threshold, 1, np.where(residual < -threshold, -1, 0))
+    significant = np.nonzero(state)[0]
     if len(significant) < 4:
         return (math.nan, math.nan)
-    region = residual[: significant[-1] + 1]
-    t_region = t_from_edge[: significant[-1] + 1]
-
-    signs = np.sign(region)
-    crossings = np.nonzero(signs[:-1] * signs[1:] < 0)[0]
-    if len(crossings) < 3:
+    states = state[significant]
+    change_positions = np.nonzero(np.diff(states) != 0)[0]
+    flips = significant[change_positions + 1]
+    if len(flips) < 3:
         return (math.nan, math.nan)
-    crossing_times = t_region[crossings]
-    half_periods = np.diff(crossing_times)
-    freq = 1.0 / (2.0 * float(np.mean(half_periods)))
 
+    # The true zero crossing lies between the last sample of the old state
+    # and the first sample of the new one; interpolate it so the threshold
+    # delay (which grows as the ring decays) does not bias the frequency.
+    prevs = significant[change_positions]
+    r_prev = residual[prevs]
+    r_flip = residual[flips]
+    t_prev = t_from_edge[prevs]
+    t_flip = t_from_edge[flips]
+    flip_times = t_prev - r_prev * (t_flip - t_prev) / (r_flip - r_prev)
+
+    # Keep only the leading run of consistent half-periods: once the ring
+    # has decayed, an isolated noise excursion much later can still trip the
+    # threshold, and averaging that gap in would report a wildly low
+    # frequency. A gap over 3x the median of the accepted gaps ends the ring.
+    gaps = np.diff(flip_times)
+    accepted = [float(gaps[0])]
+    for gap in gaps[1:]:
+        if gap > 3.0 * float(np.median(accepted)):
+            break
+        accepted.append(float(gap))
+    if len(accepted) < 2:
+        return (math.nan, math.nan)
+    flips = flips[: len(accepted) + 1]
+    freq = 1.0 / (2.0 * float(np.mean(accepted)))
+
+    # One lobe per inter-flip segment (plus the leading lobe).
+    bounds = np.concatenate(([significant[0]], flips, [flips[-1]]))
     peaks = []
-    for a, b in zip(crossings[:-1], crossings[1:], strict=True):
-        segment = np.abs(region[a : b + 1])
-        if len(segment) > 0:
-            peaks.append(float(np.max(segment)))
+    for a, b in zip(bounds[:-1], bounds[1:], strict=True):
+        if b > a:
+            peaks.append(float(np.max(np.abs(residual[a:b]))))
     peaks_arr = np.array([p for p in peaks if p > 0.0])
     if len(peaks_arr) < 3:
         return (freq, math.nan)
-    # ln(a_k) declines by delta/2 per half period.
+    # ln(peak_k) declines by delta/2 per half period.
     slope = float(np.polyfit(np.arange(len(peaks_arr)), np.log(peaks_arr), 1)[0])
     delta = -2.0 * slope
     if delta <= 0.0:

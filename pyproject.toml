@@ -37,3 +37,8 @@ src = ["src", "tests", "scripts"]
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I isort, UP pyupgrade, B bugbear
 select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# The imports must follow the sys.path fallback that lets the script run
+# from a bare clone without pip install.
+"scripts/run_test.py" = ["E402"]

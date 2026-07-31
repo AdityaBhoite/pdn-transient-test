@@ -30,7 +30,6 @@ _SCOPE_BW_LIMIT_HZ = 20e6
 # inductance dominates: ~1 uH/m develops ~1 V per A/us against the 2380's
 # programming, so the achieved edge is far below the programmed maximum.
 _CABLE_SLEW_LIMIT_A_PER_US = 0.35
-_ELOAD_MAX_SLEW_A_PER_US = 2.5
 
 
 @dataclass
