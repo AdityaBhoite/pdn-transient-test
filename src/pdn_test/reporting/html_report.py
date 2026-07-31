@@ -93,17 +93,25 @@ def _summary_table(summaries: list[ConditionSummary]) -> str:
     parts = [
         "<table><tr>"
         "<th class='l'>metric</th><th>unit</th><th>n</th><th>mean</th><th>std</th>"
-        "<th>min</th><th>max</th><th>pass</th><th>verdict</th></tr>"
+        "<th>min</th><th>max</th><th>pass</th><th>verdict</th>"
+        "<th class='l'>note</th></tr>"
     ]
     for s in summaries:
-        n_pass = "" if s.n_pass is None else f"{s.n_pass}/{s.n_total}"
+        # Pass counts are quoted against the number of captures actually
+        # judged, never against n_total: a metric that was unmeasurable on
+        # some captures must not read as though it had been assessed on all
+        # of them, in either direction.
+        n_pass = "" if s.n_pass is None else f"{s.n_pass}/{s.n_judged or s.n_total}"
+        note = ""
+        if s.unmeasurable:
+            note = f"{s.unmeasurable} of {s.n_total} captures not measurable"
         chip = {"PASS": True, "FAIL": False}.get(s.verdict)
         parts.append(
             f"<tr><td class='l'>{_esc(s.metric)}</td><td>{_esc(s.unit)}</td>"
             f"<td>{s.stats.n}</td><td>{_num(s.stats.mean, 5)}</td>"
             f"<td>{_num(s.stats.std, 3)}</td><td>{_num(s.stats.minimum, 5)}</td>"
             f"<td>{_num(s.stats.maximum, 5)}</td><td>{n_pass}</td>"
-            f"<td>{_verdict_chip(chip)}</td></tr>"
+            f"<td>{_verdict_chip(chip)}</td><td class='l'>{_esc(note)}</td></tr>"
         )
     parts.append("</table>")
     return "".join(parts)

@@ -95,7 +95,16 @@ class MeasurementRow:
 
 @dataclass(frozen=True)
 class ConditionSummary:
-    """One metric summarised across the repeats of one condition."""
+    """One metric summarised across the repeats of one condition.
+
+    ``n_judged`` is deliberately distinct from ``n_total``: a metric can be
+    unmeasurable on some captures (ringing on an overdamped or
+    dropout-limited response, for instance) and those captures are recorded
+    as informational rather than silently counted as passes. The verdict
+    compares ``n_pass`` against ``n_judged``; the gap to ``n_total`` is
+    reported separately so a PASS on a partially-measurable metric is never
+    mistaken for a clean sweep.
+    """
 
     rail: str
     line_v: float
@@ -106,6 +115,14 @@ class ConditionSummary:
     n_total: int
     n_pass: int | None  # None for informational metrics
     verdict: str  # "PASS" | "FAIL" | "INFO"
+    n_judged: int | None = None  # None for informational metrics
+
+    @property
+    def unmeasurable(self) -> int:
+        """Captures on which this metric could not be measured at all."""
+        if self.n_judged is None:
+            return 0
+        return self.n_total - self.n_judged
 
 
 @dataclass(frozen=True)

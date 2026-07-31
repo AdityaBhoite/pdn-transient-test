@@ -476,6 +476,7 @@ def _judge_condition(
                 stats=summarize(values),
                 n_total=len(events),
                 n_pass=n_pass,
+                n_judged=n_judged,
                 verdict=summary_verdict,
             )
         )

@@ -62,7 +62,24 @@ def result(config_dir: Path) -> RunResult:
             stats=summarize([0.055, 0.170]),
             n_total=2,
             n_pass=1,
+            n_judged=2,
             verdict="FAIL",
+        )
+    )
+    # Ringing measurable on 4 of 10 captures, all 4 in tolerance: a PASS, but
+    # it must never be presented as a clean 10-capture sweep.
+    res.summaries.append(
+        ConditionSummary(
+            rail="3V3",
+            line_v=5.0,
+            step="10-90%",
+            metric="ringing_freq",
+            unit="Hz",
+            stats=summarize([1.2e5] * 4 + [math.nan] * 6),
+            n_total=10,
+            n_pass=4,
+            n_judged=4,
+            verdict="PASS",
         )
     )
     res.notes.append("requested 3.0 A exceeds the 2.0 A rating of TPSM82822 (warning only)")
@@ -97,6 +114,16 @@ class TestCsv:
         assert rows[0]["verdict"] == "FAIL"
         assert float(rows[0]["mean"]) == pytest.approx((0.055 + 0.170) / 2)
 
+    def test_summary_csv_separates_judged_from_total(
+        self, result: RunResult, tmp_path: Path
+    ) -> None:
+        path = tmp_path / "summary.csv"
+        write_summary(path, result)
+        body = [line for line in path.read_text().splitlines() if not line.startswith("#")]
+        ring = next(r for r in csv.DictReader(body) if r["metric"] == "ringing_freq")
+        assert (ring["n_pass"], ring["n_judged"], ring["n_total"]) == ("4", "4", "10")
+        assert ring["verdict"] == "PASS"
+
     def test_run_info_json(self, result: RunResult, tmp_path: Path) -> None:
         path = tmp_path / "run_info.json"
         write_run_info(path, result)
@@ -121,6 +148,16 @@ class TestHtml:
         result.rows = [r for r in result.rows if r.passed is not False]
         page = render_report(result)
         assert "OVERALL PASS" in page
+
+    def test_partially_measurable_metric_is_not_shown_as_a_clean_sweep(
+        self, result: RunResult
+    ) -> None:
+        page = render_report(result)
+        # The pass count is quoted against the captures actually judged...
+        assert "4/4" in page
+        # ...and the shortfall against n_total is stated, not hidden.
+        assert "6 of 10 captures not measurable" in page
+        assert "4/10" not in page
 
 
 class TestPlots:

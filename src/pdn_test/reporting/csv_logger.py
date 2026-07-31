@@ -47,6 +47,7 @@ _SUMMARY_COLUMNS = [
     "min",
     "max",
     "n_pass",
+    "n_judged",
     "n_total",
     "verdict",
 ]
@@ -130,6 +131,7 @@ def write_summary(path: Path, result: RunResult) -> None:
                     _fmt(s.stats.minimum),
                     _fmt(s.stats.maximum),
                     _fmt(s.n_pass),
+                    _fmt(s.n_judged),
                     s.n_total,
                     s.verdict,
                 ]
