@@ -342,14 +342,17 @@ def _estimate_ringing(t_from_edge: np.ndarray, residual: np.ndarray) -> tuple[fl
     t_flip = t_from_edge[flips]
     flip_times = t_prev - r_prev * (t_flip - t_prev) / (r_flip - r_prev)
 
-    # Keep only the leading run of consistent half-periods: once the ring
-    # has decayed, an isolated noise excursion much later can still trip the
-    # threshold, and averaging that gap in would report a wildly low
-    # frequency. A gap over 3x the median of the accepted gaps ends the ring.
+    # Keep only the leading run of consistent half-periods. Two distinct
+    # corruptions end the usable ring: an isolated noise excursion long after
+    # decay (a huge gap), and a lobe that dipped below the threshold so two
+    # half-periods merged into one doubled gap. Both are >= ~2x the true
+    # half-period, so anything beyond 1.6x the running median terminates the
+    # ring; if fewer than two consistent intervals remain there is no
+    # trustworthy frequency and NaN is the honest answer.
     gaps = np.diff(flip_times)
     accepted = [float(gaps[0])]
     for gap in gaps[1:]:
-        if gap > 3.0 * float(np.median(accepted)):
+        if gap > 1.6 * float(np.median(accepted)):
             break
         accepted.append(float(gap))
     if len(accepted) < 2:
