@@ -414,7 +414,11 @@ def _judge_condition(
         if rail.transient.input_sag_limit_mv is None
         else rail.transient.input_sag_limit_mv * 1e-3
     )
-    capture_pass: dict[int, bool] = {id(e): True for e in rising + falling}
+    # Rail-side and input-side verdicts are tracked separately so the
+    # condition figure can colour each panel by its own metric (on SN017 the
+    # rail failure is intermittent while the sag fails every capture).
+    rail_ok: dict[int, bool] = {id(e): True for e in rising + falling}
+    input_ok: dict[int, bool] = {id(e): True for e in rising + falling}
 
     def judge(
         events: list[_Event],
@@ -425,8 +429,10 @@ def _judge_condition(
         spec_low: float | None,
         spec_high: float | None,
         note_fn=None,
+        fail_target: dict[int, bool] | None = None,
     ) -> tuple[int, int]:
         """One metric across a capture list -> rows; returns (n_pass, n)."""
+        target = rail_ok if fail_target is None else fail_target
         type_a = _type_a_single([v for v in values if not math.isnan(v)])
         n_pass = 0
         n_judged = 0
@@ -451,7 +457,7 @@ def _judge_condition(
             if check.passed:
                 n_pass += 1
             else:
-                capture_pass[id(event)] = False
+                target[id(event)] = False
         # Consistency criterion: every judged capture must pass. A metric
         # with nothing judgeable (e.g. no measurable ring anywhere) is INFO.
         if n_judged == 0:
@@ -550,6 +556,7 @@ def _judge_condition(
             None,
             sag_limit_v,
             note_fn=lambda e: "vs 85 mV dropout headroom (F5)",
+            fail_target=input_ok,
         )
     else:
         for index, value in enumerate(sag_values):
@@ -644,7 +651,8 @@ def _judge_condition(
                     i_load_a=event.waveforms.i_load_a,
                     v_pgood=event.waveforms.v_pgood,
                     rising=event.waveforms.rising,
-                    passed=capture_pass[id(event)],
+                    passed=rail_ok[id(event)],
+                    input_passed=input_ok[id(event)],
                 ),
                 step=event.step,
                 sag=event.sag,
@@ -716,15 +724,17 @@ def _archive_condition(
         deviation_guard_limit_v=deviation_guard,
         sag_guard_limit_v=sag_guard,
     )
-    n_pass = sum(1 for e in rising if e.waveforms.passed)
+    n_rail = sum(1 for e in rising if e.waveforms.passed)
+    n_input = sum(1 for e in rising if e.waveforms.input_passed)
     runner.result.plots.append(
         PlotRef(
             rail=rail.name,
             line_v=line_v,
             step=step_label,
             path=path,
-            caption=f"{rail.name} {step_label} at {line_v:.2f} V line: "
-            f"{n_pass}/{len(rising)} load-increase captures pass "
-            f"(rail deviation, input node, load current)",
+            caption=f"{rail.name} {step_label} at {line_v:.2f} V line, load-increase captures: "
+            f"{n_rail}/{len(rising)} pass rail metrics, "
+            f"{n_input}/{len(rising)} pass input sag "
+            f"(panels: rail deviation, input node, load current)",
         )
     )

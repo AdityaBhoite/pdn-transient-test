@@ -110,7 +110,14 @@ class ConditionSummary:
 
 @dataclass(frozen=True)
 class CaptureWaveforms:
-    """Waveforms of one capture, kept for plotting and the .npz archive."""
+    """Waveforms of one capture, kept for plotting and the .npz archive.
+
+    ``passed`` covers the rail-side metrics (deviation, recovery, ringing,
+    PGood); ``input_passed`` covers the input-node sag criterion. They are
+    kept separate so the condition figure can colour each panel by its own
+    verdict — on a board like SN017 the rail failure is intermittent while
+    the input sag fails every capture, and that contrast is the diagnosis.
+    """
 
     t: np.ndarray
     v_rail: np.ndarray
@@ -119,6 +126,7 @@ class CaptureWaveforms:
     v_pgood: np.ndarray
     rising: bool
     passed: bool
+    input_passed: bool = True
 
 
 @dataclass(frozen=True)

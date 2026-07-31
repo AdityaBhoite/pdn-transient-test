@@ -1,4 +1,4 @@
-﻿"""Virtual DUT boards: the physics behind the simulated instruments.
+"""Virtual DUT boards: the physics behind the simulated instruments.
 
 Two boards are modelled:
 

@@ -65,28 +65,28 @@ def plot_transient_condition(
     fig, (ax_rail, ax_in, ax_i) = plt.subplots(
         3, 1, sharex=True, figsize=(8.0, 7.0), height_ratios=[2.0, 1.4, 1.0]
     )
-    n_fail = sum(1 for c in rising if not c.passed)
+    n_rail_fail = sum(1 for c in rising if not c.passed)
+    n_input_fail = sum(1 for c in rising if not c.input_passed)
+
+    def _style(ok: bool) -> dict:
+        return {
+            "color": _PASS_COLOR if ok else _FAIL_COLOR,
+            "alpha": 0.45 if ok else 0.85,
+            "linewidth": 0.9,
+            "zorder": 2 if ok else 3,
+        }
 
     for capture in rising:
         t_us = capture.t * 1e6
-        color = _PASS_COLOR if capture.passed else _FAIL_COLOR
-        alpha = 0.45 if capture.passed else 0.85
-        z = 2 if capture.passed else 3
         ax_rail.plot(
             t_us,
             (capture.v_rail - _baseline(capture.t, capture.v_rail)) * 1e3,
-            color=color,
-            alpha=alpha,
-            linewidth=0.9,
-            zorder=z,
+            **_style(capture.passed),
         )
         ax_in.plot(
             t_us,
             (capture.v_input - _baseline(capture.t, capture.v_input)) * 1e3,
-            color=color,
-            alpha=alpha,
-            linewidth=0.9,
-            zorder=z,
+            **_style(capture.input_passed),
         )
         ax_i.plot(t_us, capture.i_load_a, color=_CURRENT_COLOR, alpha=0.45, linewidth=0.9)
 
@@ -120,10 +120,12 @@ def plot_transient_condition(
     ax_i.set_ylabel("load current (A)")
     ax_i.set_xlabel("time from step edge (us)")
 
-    n_pass = len(rising) - n_fail
-    subtitle = f"{n_pass}/{len(rising)} captures pass"
-    if n_fail:
-        subtitle += f" - {n_fail} FAIL drawn in red"
+    subtitle = (
+        f"rail metrics: {len(rising) - n_rail_fail}/{len(rising)} captures pass; "
+        f"input sag: {len(rising) - n_input_fail}/{len(rising)} pass"
+    )
+    if n_rail_fail or n_input_fail:
+        subtitle += " (failing captures in red)"
     ax_rail.set_title(f"{title}\n{subtitle}", fontsize=10)
 
     for ax in (ax_rail, ax_in, ax_i):
