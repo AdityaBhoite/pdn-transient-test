@@ -1,13 +1,16 @@
-"""Self-contained HTML run report.
+"""HTML run report.
 
-One file, no external assets: plots are embedded as base64 PNGs so the
-report can be mailed or archived on its own. Layout is a plain engineering
-document — provenance first, verdicts everywhere, uncertainty visible.
+Plots are referenced relatively out of the run directory's own ``plots/``
+subdirectory rather than base64-embedded. Embedding made one self-contained
+file, but at ~3 MB — 98% of it image payload — which no diff tool and no
+GitHub blob view will render. The report and its ``plots/`` directory now
+travel together as a unit: move the run directory, not the file alone.
+Layout is a plain engineering document — provenance first, verdicts
+everywhere, uncertainty visible.
 """
 
 from __future__ import annotations
 
-import base64
 import html
 import logging
 import math
@@ -63,9 +66,15 @@ def _verdict_chip(passed: bool | None) -> str:
     return '<span class="chip fail">FAIL</span>'
 
 
-def _embed_png(path: Path) -> str:
-    data = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:image/png;base64,{data}"
+def _plot_src(path: Path) -> str:
+    """Relative src for a plot, as seen from report.html in the run directory.
+
+    The report sits at ``<run>/report.html`` and its figures at
+    ``<run>/plots/*.png``, so the reference is ``plots/<name>``. Derived from
+    the path itself rather than hardcoded, so renaming the subdirectory keeps
+    the link correct.
+    """
+    return f"{path.parent.name}/{path.name}"
 
 
 def _measurement_table(rows: list[MeasurementRow]) -> str:
@@ -138,6 +147,20 @@ def render_report(result: RunResult) -> str:
             "<div class='banner sim'>SIMULATED RUN — no hardware was involved; "
             "waveforms are synthesised by the virtual board model.</div>"
         )
+        # Gated on `simulated` because it is a statement about the virtual
+        # board's fitted parameter. On a hardware run there is no fitted
+        # coefficient and the paragraph would be false.
+        out.append(
+            "<p class='note'><b>What this does and does not establish.</b> "
+            "The 137 mV/A input sag coefficient is a fitted parameter. It was "
+            "chosen to reproduce the reported failure rate of roughly 3 captures "
+            "in 10, on a model that was given a degraded input node as an input "
+            "assumption. This run therefore demonstrates that a degraded input "
+            "node reproduces the observed symptom, and that the CH2 measurement "
+            "discriminates input starvation from poor converter response. It does "
+            "not establish that the real SN-017's input node is degraded. That "
+            "conclusion was an input to the simulation, not an output of it.</p>"
+        )
     passed, failed, info = result.counts()
     if result.overall_pass:
         out.append(
@@ -149,6 +172,25 @@ def render_report(result: RunResult) -> str:
             f"<div class='banner fail'>OVERALL FAIL — {failed} of {passed + failed} judged "
             f"measurements failed their guard-banded limits ({info} informational).</div>"
         )
+
+    # Two runs of the identical plan produce the same total row count but can
+    # differ in how many of those rows were judged, because an unmeasurable
+    # metric is recorded informational rather than counted either way. Stated
+    # here because a reviewer diffing two reports would otherwise read the
+    # difference in judged totals as a bug.
+    ring_judged = sum(1 for r in result.rows if r.test == "ringing_freq" and r.passed is not None)
+    ring_info = sum(1 for r in result.rows if r.test == "ringing_freq" and r.passed is None)
+    out.append(
+        f"<p class='note'><b>Judged vs informational.</b> This run produced "
+        f"{passed + failed + info} rows in total: {passed + failed} judged and {info} "
+        f"informational, the latter including {ring_info} of the {ring_judged + ring_info} "
+        f"ringing-frequency rows, which returned no measurable ring and are therefore "
+        f"recorded informational rather than counted as a pass or a fail. Two boards "
+        f"running the identical plan give the same total row count but different judged "
+        f"totals — on a dropout-limited rail the clamped output suppresses the ring, "
+        f"moving those rows from judged to informational — so compare total rows, not "
+        f"judged rows, when diffing two runs.</p>"
+    )
 
     out.append("<h2>Provenance</h2><table>")
     prov_rows = [
@@ -194,7 +236,7 @@ def render_report(result: RunResult) -> str:
                 for plot in result.plots:
                     if plot.rail == rail and plot.line_v == line_v and plot.step == step:
                         out.append(
-                            f"<img src='{_embed_png(plot.path)}' "
+                            f"<img src='{_plot_src(plot.path)}' "
                             f"alt='{_esc(plot.caption)}'><br>"
                             f"<small>{_esc(plot.caption)}</small>"
                         )

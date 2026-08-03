@@ -62,9 +62,12 @@ class Eload2380(VisaInstrument):
     def set_slew_max(self) -> None:
         """Program the maximum slew rate.
 
-        The annexure requires the *achieved* di/dt to be measured from the
-        CH3 waveform and recorded — never the programmed value — because the
-        cable inductance dominates what actually reaches the DUT.
+        MAX is a request, not a guarantee. The 2380's own minimum rise time is
+        around 20 us, and on its low current range the slew is capped at
+        0.25 A/us, so the instrument's dynamic response — not the fixture — is
+        the floor on achievable di/dt. The annexure therefore requires the
+        *achieved* di/dt to be measured from the CH3 waveform and recorded,
+        never the programmed value.
         """
         self.write(_CMD_CURRENT_SLEW.format(value="MAX"))
 

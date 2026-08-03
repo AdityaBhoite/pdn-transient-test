@@ -583,7 +583,13 @@ def _judge_condition(
             scope_v_unc(rail.transient.vin_v_per_div),
             None,
             sag_limit_v,
-            note_fn=lambda e: "vs 85 mV dropout headroom (F5)",
+            # Formatted from config, never a literal: the limit this row is
+            # judged against is rail.transient.input_sag_limit_mv, so a hardcoded
+            # figure here would keep asserting the old number after the config
+            # changed.
+            note_fn=lambda e: (
+                f"vs {rail.transient.input_sag_limit_mv:g} mV dropout headroom (F5)"
+            ),
             fail_target=input_ok,
         )
     else:
@@ -651,7 +657,8 @@ def _judge_condition(
                 index,
                 value,
                 "A/us",
-                note="measured from CH3; cable-limited, well below the programmed MAX",
+                note="measured from CH3; limited by the load's own rise time, "
+                "well below the programmed MAX",
             )
         )
     runner.result.summaries.append(

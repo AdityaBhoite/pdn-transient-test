@@ -50,6 +50,15 @@ reproducible; `pytest` runs the test suite (~30 s).
 
 ## What the test does
 
+This repository automates **T9**. Long-form bench procedures for T9 and for two
+neighbouring rows of the qualification matrix are in
+[`docs/procedures/`](docs/procedures/) — [T4 power sequencing and
+PGood](docs/procedures/T4_sequencing.md), [T8 output ripple and
+noise](docs/procedures/T8_ripple.md), [T9 load transient
+response](docs/procedures/T9_transient.md). T9 and T8 are derived from the code
+and config in this repository; T4 is a manual procedure and is not implemented
+here.
+
 Per rail, per line voltage (4.75 / 5.00 / 5.25 V — low line is where the +3V3
 dropout-margin failure mode bites):
 
@@ -97,7 +106,8 @@ the rationale); the load-bearing ones:
   consumes ~2.5% of the 5%; a 1% band keeps the transient and DC budgets
   separable.
 - **di/dt**: measured from the CH3 current waveform (10-90%), never the
-  programmed slew — cable inductance dominates what the DUT actually sees.
+  programmed slew — the 2380's own rise time (~20 us, and 0.25 A/us on the low
+  current range) sets the floor on what the DUT actually sees.
 - **Input sag**: baseline-to-minimum dip of the rail's input node on CH2
   during the step. For +3V3 this is judged against 85 mV: the converter needs
   3.285 V + 2.0 A x 120 mOhm = 3.525 V of input, and +3V6 nominal is 3.610 V.
@@ -134,7 +144,7 @@ flowchart LR
 |---|---|---|
 | CH1 | Rail under test, at its output capacitor sense point | AC, 50 mV/div |
 | CH2 | The rail's **input node at the converter's input pins** (+3V6 for 1V8/3V3/2V5; +5V_Reg at U19 for 3V6) | AC, 100 mV/div |
-| CH3 | Load current monitor (current probe on the e-load lead, 1 V/A) | DC; trigger source |
+| CH3 | Load current monitor (current probe on the e-load lead) | DC; trigger source. **Scale factor must be calibrated** — see below |
 | CH4 | PGood of the rail under test | DC |
 
 Bench notes that matter:
@@ -153,6 +163,19 @@ Bench notes that matter:
   source off, source current limit programmed before output enable, and a
   `try/finally` guarantees safe shutdown on every exit path including
   mid-sequence crashes.
+- **The CH3 current-monitor scale factor must be calibrated before a hardware
+  run.** Keithley publishes no scale factor and no bandwidth for the 2380's
+  monitor output, so the shipped `current_monitor_v_per_a: 1.0` is a
+  placeholder. Apply a known DC current, measure the monitor output, and enter
+  the measured V/A. It feeds both the trigger level and every di/dt number.
+- Ripple should be probed with a short ground spring, not the standard
+  alligator lead. The supplied N2894A is 9.5 pF; with a 150 mm ground lead
+  (~150 nH at Keysight's published 25 nH/inch) the probe loop resonates near
+  **133 MHz**, so ringing around that frequency is the probe, not the board.
+- The DSOX6004A's hardware bandwidth limits on the 1 MOhm input are 20 MHz and
+  200 MHz. There is no 100 MHz option.
+- The DMM6500 has no true 4-wire DC voltage function; 4-wire applies to
+  resistance only. The DC setpoint check is inherently a 2-wire measurement.
 
 ## Configuration
 
@@ -261,9 +284,11 @@ files side by side.
 ### The SN017 story
 
 `--board sn017` models a board with degraded local input decoupling at U7,
-the +3V3 converter — one physical parameter changed from golden. The
-per-condition numbers are in the table above; this is the mechanism behind
-them.
+the +3V3 converter. One defect, expressed as two coefficients of one
+distribution: the input node sags 137 mV per amp of reflected step against
+golden's 18 mV/A, with the capture-to-capture spread of that sag at 0.11
+rather than 0.10. Every other parameter is golden's. The per-condition
+numbers are in the table above; this is the mechanism behind them.
 
 Almost everything on this board is fine. DC and ripple pass on every rail,
 PGood never deasserts, recovery passes 10/10 at every condition, and the
@@ -283,6 +308,15 @@ push it out of regulation, which is why low line — where U19 has the least
 duty margin — loses 8 captures in 10 while high line loses none. That is
 failure mode F5's exact signature, and it points at local input decoupling
 (F11), not at the converter.
+
+**What this does and does not establish.** The 137 mV/A input sag coefficient
+is a fitted parameter. It was chosen to reproduce the reported failure rate of
+roughly 3 captures in 10, on a model that was given a degraded input node as an
+input assumption. This run therefore demonstrates that a degraded input node
+reproduces the observed symptom, and that the CH2 measurement discriminates
+input starvation from poor converter response. It does not establish that the
+real SN-017's input node is degraded. That conclusion was an input to the
+simulation, not an output of it.
 
 ![sn017 3V3 10-90% at nominal line](docs/img/sn017_3V3_10-90_nominal.png)
 
@@ -328,6 +362,7 @@ src/pdn_test/
 scripts/run_test.py     CLI entry point
 tests/                  pytest suite (analysis maths, safety, sim round-trips)
 results/                two committed sample runs (golden and sn017)
+docs/procedures/        long-form T4 / T8 / T9 bench procedures
 docs/img/               figures used by this README
 ```
 
@@ -336,14 +371,17 @@ docs/img/               figures used by this README
 Honest limits of this rig, stated up front:
 
 - **The electronic load cannot produce a meaningful fast edge at the point of
-  load.** The 2380 connects through leads with roughly 1 uH per metre of loop
-  inductance, which develops about 1 V per metre at 1 A/us — the load
-  regulates its own terminals, not the board's pads, so the achieved di/dt
-  collapses to a few tenths of an A/us regardless of the programmed slew
-  (which is why the sequence records the *measured* di/dt from CH3 and never
-  the setting; simulated runs report ~0.35 A/us against a programmed 2.5).
-  At these edge rates this test characterises **the harness as much as the
-  board**. For engineering characterisation of the converters' true transient
+  load.** The floor is the 2380 itself, not the fixture: its minimum rise time
+  is around 20 us, and on its low current range the slew rate is capped at
+  0.25 A/us. Harness inductance adds to that — the leads carry roughly 1 uH per
+  metre of loop inductance, developing about 1 V per metre at 1 A/us, and the
+  load regulates its own terminals rather than the board's pads — but the
+  load's own dynamic response is the dominant term. The achieved di/dt is
+  therefore a few tenths of an A/us regardless of the programmed slew, which is
+  why the sequence records the *measured* di/dt from CH3 and never the setting
+  (simulated runs report ~0.35 A/us against a programmed 2.5).
+  At these edge rates this test characterises **the load and harness as much as
+  the board**. For engineering characterisation of the converters' true transient
   response, the correct instrument is a board-mounted MOSFET slammer (a logic
   -driven FET and low-inductance resistor across the rail at the point of
   load, di/dt in the tens of A/us). The 2380 version here is the *repeatable

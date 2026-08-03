@@ -20,6 +20,9 @@ _CMD_CHANNEL_SCALE = ":CHANnel{n}:SCALe {volts_per_div:.6g}"
 _CMD_CHANNEL_OFFSET = ":CHANnel{n}:OFFSet {volts:.6g}"
 _CMD_CHANNEL_COUPLING = ":CHANnel{n}:COUPling {mode}"
 # 20 MHz hardware bandwidth limit. High confidence.
+# The 1 MOhm input offers exactly two hardware bandwidth settings, 20 MHz and
+# 200 MHz; there is no 100 MHz option. BWLimit ON selects 20 MHz, OFF leaves
+# the channel at full bandwidth.
 _CMD_CHANNEL_BWLIMIT = ":CHANnel{n}:BWLimit {state}"
 _CMD_CHANNEL_DISPLAY = ":CHANnel{n}:DISPlay ON"
 

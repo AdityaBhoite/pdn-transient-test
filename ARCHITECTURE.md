@@ -195,6 +195,11 @@ pdn-transient-test/
 │   └── uncertainty.yaml            38 lines  Accuracy inputs for the MU budgets
 │
 ├── docs/
+│   ├── procedures/                           Long-form bench procedures, 3 matrix rows
+│   │   ├── README.md                         Index and review status of the three
+│   │   ├── T4_sequencing.md                  Power sequencing and PGood — NOT implemented here
+│   │   ├── T8_ripple.md                      Output ripple and noise — automated as a sub-step
+│   │   └── T9_transient.md                   Load transient — what this repository automates
 │   └── img/                                  Figures embedded in the README
 │       ├── golden_3V3_10-90_nominal.png      Golden board, passing
 │       ├── sn017_3V3_10-90_nominal.png       SN017 at nominal line — intermittent failure
@@ -327,7 +332,13 @@ interlocks.
 | Module | Exposes | Notes |
 |---|---|---|
 | `runner.py` | `SafetyBudget`, `TestRunner` | `SafetyBudget.check()` computes reflected +3V6 current and raises with the full per-rail breakdown before anything is applied. `check_device_rating()` warns and records but **never clamps**. `run()` wraps the sequence in `try/finally`; `safe_shutdown()` drives load-off then source-off with each step individually guarded; `abort()` is the same path, called deliberately. |
-| `load_transient.py` | `run_full_sequence` | The T9 plan. Ripple is captured at full bandwidth **and** 20 MHz, always. Transient conditions re-check the budget immediately before each step. Rail-side and input-side verdicts are tracked separately so the figures can colour each panel by its own criterion. |
+| `load_transient.py` | `run_full_sequence` | The T9 plan — written up long-form in [`docs/procedures/T9_transient.md`](docs/procedures/T9_transient.md), with the ripple sub-step in [`T8_ripple.md`](docs/procedures/T8_ripple.md). Ripple is captured at full bandwidth **and** 20 MHz, always. Transient conditions re-check the budget immediately before each step. Rail-side and input-side verdicts are tracked separately so the figures can colour each panel by its own criterion. |
+
+The test matrix this implements is one row (T9) of the qualification matrix in
+the written submission. Long-form procedures for T9 and two neighbouring rows
+live in [`docs/procedures/`](docs/procedures/); T4 (power sequencing and PGood)
+is a manual procedure with no implementation here, and its acceptance numbers
+still need checking against the annexure.
 
 ### `reporting/`
 

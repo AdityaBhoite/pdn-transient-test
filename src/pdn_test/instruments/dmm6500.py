@@ -3,6 +3,11 @@
 References are to the *Keithley DMM6500 Reference Manual*, SCPI command set
 chapter. High confidence throughout except the averaging-filter count, which
 follows the standard SENSe:AVERage tree but is tagged for verification.
+
+Note on 4-wire: the DMM6500 has no true 4-wire DC *voltage* function — 4-wire
+applies to resistance only. The rail setpoint check here is therefore
+inherently a 2-wire measurement, and lead drop must be managed by probing at
+the sense point rather than by a sense-lead setting that does not exist.
 """
 
 from __future__ import annotations

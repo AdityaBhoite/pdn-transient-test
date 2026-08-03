@@ -20,6 +20,16 @@ Two boards are modelled:
     exceeds its 85 mV criterion on essentially every step — the dual capture
     turns an intermittent symptom into a deterministic diagnosis.
 
+What this does and does not establish
+    The 137 mV/A input sag coefficient is a fitted parameter. It was chosen to
+    reproduce the reported failure rate of roughly 3 captures in 10, on a model
+    that was given a degraded input node as an input assumption. This run
+    therefore demonstrates that a degraded input node reproduces the observed
+    symptom, and that the CH2 measurement discriminates input starvation from
+    poor converter response. It does not establish that the real SN-017's input
+    node is degraded. That conclusion was an input to the simulation, not an
+    output of it.
+
 Deliberately not modelled (see README "Known limitations"): device
 current-limit foldback, thermal drift, PGood start-up behaviour, and
 switching-frequency jitter.
@@ -161,11 +171,24 @@ _GOLDEN_RAILS: dict[str, RailModel] = {
     ),
 }
 
-# sn017 differs from golden in exactly one physical parameter: the local input
-# decoupling at the +3V3 converter is degraded, so its input node sags ~8x
-# more per amp of reflected step. Everything else — including the +3V6 rail's
-# own direct-step response — is healthy, which is why the board passes every
-# other test.
+# sn017 differs from golden in two numbers, both on the +3V3 rail and both
+# describing one defect: the local input decoupling at that converter's input
+# pins is degraded.
+#
+#   input_sag_mv_per_a    18.0 -> 137.0  (7.6x)  how hard the input node sags
+#                                                per amp of reflected step
+#   input_sag_sigma_rel   0.10 -> 0.11           capture-to-capture spread of
+#                                                that sag amplitude
+#
+# The sigma moved because the two were fitted together, not because a second
+# thing is wrong: the amplitude sets how deep the sag goes, the spread sets how
+# often it crosses the 85 mV headroom, and the pair was chosen to land on the
+# reported failure rate (see the fitted-parameter note in the module
+# docstring). One physical defect, two coefficients of one distribution.
+#
+# Everything else is identical to golden — undershoot_mv_per_a, dropout_r_ohm,
+# the ringing signature, and the +3V6 rail's own direct-step response — which
+# is why the board passes every other test.
 _SN017_RAILS: dict[str, RailModel] = {
     **_GOLDEN_RAILS,
     "3V3": RailModel(
@@ -395,7 +418,9 @@ class VirtualBoard:
             i_low_a: Transient low level.
             i_high_a: Transient high level.
             rising: True for the load-increase edge, False for the decrease.
-            slew_a_per_us: Achieved current slew (already harness-limited).
+            slew_a_per_us: Achieved current slew, already limited by the
+                load's own dynamic response (2380 minimum rise time ~20 us,
+                0.25 A/us cap on the low current range) plus the harness.
             loads_a: Static currents on the *other* rails.
             v_line: +5V_Reg voltage.
 

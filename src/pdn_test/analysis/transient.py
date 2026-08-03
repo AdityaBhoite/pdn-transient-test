@@ -165,8 +165,10 @@ def measure_di_dt(t: np.ndarray, i_a: np.ndarray, i_low_a: float, i_high_a: floa
     """Achieved 10%-90% current slew of the step, in A/s.
 
     The annexure requires recording this *measured* value, never the
-    programmed slew: cable inductance dominates and the achieved rate is
-    well below the setting.
+    programmed slew. The floor on achievable di/dt is the 2380 itself: its
+    minimum rise time is around 20 us and its low current range caps the slew
+    at 0.25 A/us, so the load's own dynamic response sets the edge rate.
+    Harness inductance adds to that but is not the dominant term.
 
     Raises:
         AcquisitionError: If the 10% or 90% level is never crossed.
